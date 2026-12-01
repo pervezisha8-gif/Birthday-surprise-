@@ -6,78 +6,202 @@
 <title>Happy Birthday Zai 💗</title>
 
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  margin: 0;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #ffe8ef, #fff5e6);
-  color: #6d4054;
+  background: linear-gradient(135deg, #ffe8ef, #fff5f7, #ffdce9);
+  color: #754354;
+  font-family: 'Playfair Display', serif;
   text-align: center;
   overflow-x: hidden;
 }
 
-section {
-  padding: 70px 20px;
+html {
+  scroll-behavior: smooth;
 }
 
-.hero {
+section {
   min-height: 100vh;
+  padding: 90px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 h1 {
-  font-size: 42px;
-  color: #d45b87;
+  font-size: clamp(40px, 8vw, 65px);
+  color: #c45185;
+  margin-bottom: 25px;
 }
 
 h2 {
-  color: #c45c82;
+  font-size: clamp(30px, 6vw, 42px);
+  color: #c45185;
+  margin-bottom: 25px;
 }
 
 p {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 20px;
+  line-height: 1.9;
+  max-width: 750px;
+  margin: 15px auto;
 }
 
 button {
-  background: #e88eae;
-  color: white;
   border: none;
-  padding: 15px 25px;
-  border-radius: 30px;
-  font-size: 17px;
+  background: #e783ad;
+  color: white;
+  padding: 16px 30px;
+  border-radius: 50px;
+  font-size: 18px;
+  margin: 15px;
   cursor: pointer;
-  margin-top: 20px;
+  transition: 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+
+button:hover {
+  transform: scale(1.06);
+  background: #cb6394;
 }
 
 .card {
   background: rgba(255,255,255,0.75);
-  border-radius: 25px;
-  padding: 30px 20px;
+  border-radius: 30px;
+  padding: 35px 25px;
+  max-width: 850px;
+  width: 100%;
   margin: 20px auto;
-  max-width: 500px;
-  box-shadow: 0 5px 20px rgba(200,100,130,0.15);
+  box-shadow: 0 15px 45px rgba(208,117,153,0.12);
+}
+
+.hero {
+  min-height: 100vh;
 }
 
 .heart {
-  font-size: 50px;
-  animation: beat 1s infinite;
+  font-size: 70px;
+  animation: heartbeat 1.5s infinite;
 }
 
-@keyframes beat {
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
   50% { transform: scale(1.2); }
+}
+
+.fade {
+  animation: fadein 2s;
+}
+
+@keyframes fadein {
+  from {opacity:0; transform:translateY(25px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,240,246,0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px;
+  gap: 5px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #a34c73;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 30px;
+}
+
+.nav a:hover {
+  background: #ffd6e5;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.gallery img, .gallery video {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  max-height: 400px;
+  box-shadow: 0 10px 25px rgba(180,80,120,0.12);
+}
+
+.uploadbox {
+  margin: 20px 0;
+  padding: 20px;
+  background: #fff0f5;
+  border-radius: 20px;
+}
+
+input[type=file] {
+  padding: 15px;
+  max-width: 100%;
+  font-family: 'Poppins', sans-serif;
 }
 
 .hidden {
   display: none;
 }
 
+.letter {
+  white-space: pre-line;
+  font-size: 21px;
+  line-height: 2;
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  bottom: -40px;
+  animation: floatup 8s linear forwards;
+  z-index: 999;
+}
+
+@keyframes floatup {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
 footer {
   padding: 30px;
+  color: #b45e83;
+}
+
+.small {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+}
+
+#surpriseMessage {
+  font-size: 25px;
+  line-height: 2;
 }
 
 </style>
@@ -85,102 +209,306 @@ footer {
 
 <body>
 
-<section class="hero">
-  <div class="heart">💗</div>
-  <h1>Happy Birthday, Zai!</h1>
-  <p>A little surprise made with love, just for you 🎀</p>
-  <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
-    Open Your Surprise ✨
-  </button>
+<!-- NAVIGATION -->
+
+<nav class="nav">
+<a href="#home">Home ♡</a>
+<a href="#moments">Our Moments</a>
+<a href="#videos">Video Moments</a>
+<a href="#reasons">Reasons</a>
+<a href="#letter">Letter</a>
+<a href="#surprise">Surprise 🎁</a>
+</nav>
+
+
+<!-- PAGE 1 -->
+
+<section class="hero" id="home">
+
+<div class="heart">💗</div>
+
+<h1 class="fade">Happy Birthday, Zai!</h1>
+
+<p>
+A little universe of love,<br>
+made especially for you.
+</p>
+
+<p>
+Today is all about you,<br>
+your smile, your happiness<br>
+and all the little things that make you special.
+</p>
+
+<button onclick="document.getElementById('moments').scrollIntoView({behavior:'smooth'})">
+Begin Our Little Story ✨
+</button>
+
 </section>
 
-<section id="story">
-  <div class="card">
-    <h2>To My Birthday Boy 🎂</h2>
-    <p>
-      Today is all about you, your smile, your happiness,
-      and all the beautiful little things that make you special.
-      I wanted to make something different for you,
-      something that you can open and smile at anytime. 💗
-    </p>
-  </div>
+
+<!-- PAGE 2 PHOTO GALLERY -->
+
+<section id="moments">
+
+<h2>Our Little Moments 📸</h2>
+
+<p>
+Some moments deserve to be kept forever.<br>
+This space is for our favourite memories.
+</p>
+
+<div class="card">
+
+<div class="uploadbox">
+<p class="small">Add our pictures here ♡</p>
+
+<input type="file" accept="image/*" multiple onchange="addPhotos(event)">
+</div>
+
+<div class="gallery" id="photoGallery"></div>
+
+</div>
+
+<p>
+Every picture holds a little piece of happiness. 💕
+</p>
+
 </section>
 
-<section>
-  <div class="card">
-    <h2>A Little Childhood Memory 🧸</h2>
-    <p>
-      Imagine two little kids, a birthday cake,
-      innocent smiles and absolutely no idea
-      that one day their story would become
-      something so special. 🥹💕
-    </p>
-    <p>
-      Little Zai & little Roohi 🎀
-    </p>
-  </div>
+
+<!-- PAGE 3 VIDEOS -->
+
+<section id="videos">
+
+<h2>Little Video Moments 🎥</h2>
+
+<p>
+Because pictures are beautiful,<br>
+but moving memories feel a little more magical.
+</p>
+
+<div class="card">
+
+<div class="uploadbox">
+
+<p class="small">Upload our favourite videos ♡</p>
+
+<input type="file" accept="video/*" multiple onchange="addVideos(event)">
+
+</div>
+
+<div class="gallery" id="videoGallery"></div>
+
+</div>
+
 </section>
 
-<section>
-  <div class="card">
-    <h2>Reasons I Love You 💌</h2>
-    <p>♡ Your smile</p>
-    <p>♡ The way you make me feel safe</p>
-    <p>♡ Your silly little moments</p>
-    <p>♡ Your heart</p>
-    <p>♡ Simply because you're YOU 💗</p>
-  </div>
+
+<!-- PAGE 4 REASONS -->
+
+<section id="reasons">
+
+<h2>Reasons I Love You 💌</h2>
+
+<div class="card">
+
+<p id="reasonText">
+Your smile. 💗
+</p>
+
+<button onclick="nextReason()">
+Another Reason ♡
+</button>
+
+</div>
+
 </section>
 
-<section>
-  <div class="card">
-    <h2>A Letter From Roohi 💌</h2>
-    <p>
-      Happy Birthday, my love. ❤️
-    </p>
-    <p>
-      I wish I could wrap all my love into a gift
-      and give it to you today.
-      You deserve happiness, peace, success
-      and all the beautiful things in this world.
-    </p>
-    <p>
-      I'm so grateful that you're a part of my life.
-      May your every birthday bring you closer
-      to all your dreams.
-    </p>
-    <p>
-      I love you more than words can explain. 🥹
-    </p>
-    <p>
-      Forever yours,<br>
-      Roohi 💗
-    </p>
-  </div>
+
+<!-- PAGE 5 LETTER -->
+
+<section id="letter">
+
+<h2>A Letter For You 💗</h2>
+
+<div class="card">
+
+<p class="letter">
+
+To my favourite person,
+
+On your birthday, I wish you all the happiness
+your heart can hold.
+
+I hope life is always gentle with you.
+I hope every dream you quietly carry
+finds its way to you.
+
+And whenever life feels difficult,
+I hope you remember that you are loved,
+appreciated and incredibly special.
+
+I don't know how to put every feeling into words,
+but I do know that having you in my life
+makes so many ordinary days feel beautiful.
+
+Happy Birthday, my love. 🎂
+
+With love,
+Your Roo hi ♡
+
+</p>
+
+</div>
+
 </section>
 
-<section>
-  <div class="card">
-    <h2>One Last Surprise 🎁</h2>
-    <button onclick="showSurprise()">Click Me 💝</button>
-    <p id="surprise" class="hidden">
-      You are my favourite person,
-      my favourite smile,
-      and my favourite story. 💗
-      <br><br>
-      Happy Birthday, Zai! 🎂✨
-    </p>
-  </div>
+
+<!-- PAGE 6 SURPRISE -->
+
+<section id="surprise">
+
+<div class="heart">🎁</div>
+
+<h2>One Last Surprise</h2>
+
+<p>
+There is something I want you to read...
+</p>
+
+<button onclick="openSurprise()">
+Open Your Surprise ✨
+</button>
+
+<div class="card hidden" id="surpriseBox">
+
+<p id="surpriseMessage">
+
+You are my favourite person,<br>
+my favourite smile,<br>
+and my favourite story. 💗
+
+<br><br>
+
+Happy Birthday, Zai! 🎂✨
+
+<br><br>
+
+I hope I get to make
+many more beautiful memories with you.
+
+</p>
+
+</div>
+
 </section>
+
 
 <footer>
-  Made with infinite love by Roohi 💗
+
+Made with infinite love by Roo hi 💗
+
 </footer>
 
+
 <script>
-function showSurprise() {
-  document.getElementById("surprise").style.display = "block";
+
+const reasons = [
+"Your smile makes even my ordinary days feel special. 💗",
+"The way you make me feel safe and loved. 🥹",
+"Your little habits that I secretly adore. 🎀",
+"Because talking to you is my favourite part of the day. 💌",
+"Because you make me smile without even trying. 💕",
+"Because you are simply YOU. ❤️",
+"Because I love the little world we create together. 🌷",
+"Because I could never run out of reasons to love you. ♡"
+];
+
+let reasonIndex = 0;
+
+function nextReason() {
+  reasonIndex++;
+
+  if(reasonIndex >= reasons.length) {
+    reasonIndex = 0;
+  }
+
+  document.getElementById("reasonText").innerText =
+  reasons[reasonIndex];
 }
+
+
+function addPhotos(event) {
+
+  const files = event.target.files;
+  const gallery = document.getElementById("photoGallery");
+
+  for(let file of files) {
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+      const img = document.createElement("img");
+      img.src = e.target.result;
+
+      gallery.appendChild(img);
+
+    }
+
+    reader.readAsDataURL(file);
+  }
+}
+
+
+function addVideos(event) {
+
+  const files = event.target.files;
+  const gallery = document.getElementById("videoGallery");
+
+  for(let file of files) {
+
+    const video = document.createElement("video");
+
+    video.src = URL.createObjectURL(file);
+    video.controls = true;
+    video.playsInline = true;
+
+    gallery.appendChild(video);
+
+  }
+}
+
+
+function open_surprise_animation() {
+
+  for(let i=0; i<30; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = ["💗","💕","🎀","💖","🌸"][Math.floor(Math.random()*5)];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+
+  }
+
+}
+
+function openSurprise() {
+
+  document.getElementById("surpriseBox").classList.remove("hidden");
+
+  open_surprise_animation();
+
+}
+
 </script>
 
 </body>
