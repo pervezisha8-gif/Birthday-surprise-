@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Zai 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe8ef, #fff5e6);
+  color: #6d4054;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 70px 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 42px;
+  color: #d45b87;
+}
+
+h2 {
+  color: #c45c82;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+button {
+  background: #e88eae;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.75);
+  border-radius: 25px;
+  padding: 30px 20px;
+  margin: 20px auto;
+  max-width: 500px;
+  box-shadow: 0 5px 20px rgba(200,100,130,0.15);
+}
+
+.heart {
+  font-size: 50px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  padding: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="heart">💗</div>
+  <h1>Happy Birthday, Zai!</h1>
+  <p>A little surprise made with love, just for you 🎀</p>
+  <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+    Open Your Surprise ✨
+  </button>
+</section>
+
+<section id="story">
+  <div class="card">
+    <h2>To My Birthday Boy 🎂</h2>
+    <p>
+      Today is all about you, your smile, your happiness,
+      and all the beautiful little things that make you special.
+      I wanted to make something different for you,
+      something that you can open and smile at anytime. 💗
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>A Little Childhood Memory 🧸</h2>
+    <p>
+      Imagine two little kids, a birthday cake,
+      innocent smiles and absolutely no idea
+      that one day their story would become
+      something so special. 🥹💕
+    </p>
+    <p>
+      Little Zai & little Roohi 🎀
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Reasons I Love You 💌</h2>
+    <p>♡ Your smile</p>
+    <p>♡ The way you make me feel safe</p>
+    <p>♡ Your silly little moments</p>
+    <p>♡ Your heart</p>
+    <p>♡ Simply because you're YOU 💗</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>A Letter From Roohi 💌</h2>
+    <p>
+      Happy Birthday, my love. ❤️
+    </p>
+    <p>
+      I wish I could wrap all my love into a gift
+      and give it to you today.
+      You deserve happiness, peace, success
+      and all the beautiful things in this world.
+    </p>
+    <p>
+      I'm so grateful that you're a part of my life.
+      May your every birthday bring you closer
+      to all your dreams.
+    </p>
+    <p>
+      I love you more than words can explain. 🥹
+    </p>
+    <p>
+      Forever yours,<br>
+      Roohi 💗
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>One Last Surprise 🎁</h2>
+    <button onclick="showSurprise()">Click Me 💝</button>
+    <p id="surprise" class="hidden">
+      You are my favourite person,
+      my favourite smile,
+      and my favourite story. 💗
+      <br><br>
+      Happy Birthday, Zai! 🎂✨
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made with infinite love by Roohi 💗
+</footer>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+</script>
+
+</body>
+</html>
